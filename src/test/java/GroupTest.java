@@ -117,7 +117,7 @@ public class GroupTest {
     @Test
     public void addingStudentAfterRemovalUsesNextAvailableIndex() {
         Group groupWithStudents = new Group(threeStudents);
-        groupWithStudents.removeStudent(1);
+        groupWithStudents.removeStudentByIndex(1);
 
         groupWithStudents.addStudent(student2);
 
@@ -139,7 +139,7 @@ public class GroupTest {
     public void removeStudentFromGroup() {
         Group groupWithStudents = new Group(students);
         assertEquals(2, groupWithStudents.size());
-        groupWithStudents.removeStudent(1);
+        groupWithStudents.removeStudentByIndex(1);
         assertEquals(1, groupWithStudents.size());
         assertEquals(student1, groupWithStudents.getStudent(0));
         assertThrows(IndexOutOfBoundsException.class, () -> groupWithStudents.getStudent(1));
@@ -149,7 +149,7 @@ public class GroupTest {
     public void removeStudentFromMiddleOfGroup() {
         Group groupWithThreeStudents = new Group(threeStudents);
         assertEquals(3, groupWithThreeStudents.size());
-        groupWithThreeStudents.removeStudent(1);
+        groupWithThreeStudents.removeStudentByIndex(1);
         assertEquals(2, groupWithThreeStudents.size());
         assertEquals(student1, groupWithThreeStudents.getStudent(0));
         assertEquals(student3, groupWithThreeStudents.getStudent(1));
@@ -159,7 +159,7 @@ public class GroupTest {
     public void removeStudentFromEmptyGroup() {
         Group groupWithEmptyStudents = new Group();
         assertEquals(0, groupWithEmptyStudents.size());
-        assertThrows(IndexOutOfBoundsException.class, () -> groupWithEmptyStudents.removeStudent(0));
+        assertThrows(IndexOutOfBoundsException.class, () -> groupWithEmptyStudents.removeStudentByIndex(0));
         assertEquals(0, groupWithEmptyStudents.size());
     }
 
@@ -167,7 +167,7 @@ public class GroupTest {
     public void removeLastStudentFromGroup() {
         Group groupWitOneStudent = new Group(student1);
         assertEquals(1, groupWitOneStudent.size());
-        groupWitOneStudent.removeStudent(0);
+        groupWitOneStudent.removeStudentByIndex(0);
         assertEquals(0, groupWitOneStudent.size());
         assertThrows(IndexOutOfBoundsException.class, () -> groupWitOneStudent.getStudent(0));
     }
@@ -176,7 +176,7 @@ public class GroupTest {
     public void removeStudentFromTheLastIndex() {
         Group groupWithThreeStudents = new Group(threeStudents);
         assertEquals(3, groupWithThreeStudents.size());
-        groupWithThreeStudents.removeStudent(2);
+        groupWithThreeStudents.removeStudentByIndex(2);
         assertEquals(2, groupWithThreeStudents.size());
         assertEquals(student1, groupWithThreeStudents.getStudent(0));
         assertEquals(student2, groupWithThreeStudents.getStudent(1));
@@ -185,7 +185,7 @@ public class GroupTest {
     @Test
     public void removeStudentWithNegativeIndex() {
         Group groupWithStudents = new Group(students);
-        assertThrows(IndexOutOfBoundsException.class, () -> groupWithStudents.removeStudent(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> groupWithStudents.removeStudentByIndex(-1));
         assertEquals(2, groupWithStudents.size());
         assertEquals(student1, groupWithStudents.getStudent(0));
         assertEquals(student2, groupWithStudents.getStudent(1));
@@ -194,7 +194,30 @@ public class GroupTest {
     @Test
     public void removeStudentWithIndexOutOfBounds() {
         Group groupWithStudents = new Group(students);
-        assertThrows(IndexOutOfBoundsException.class, () -> groupWithStudents.removeStudent(2));
+        assertThrows(IndexOutOfBoundsException.class, () -> groupWithStudents.removeStudentByIndex(2));
+        assertEquals(2, groupWithStudents.size());
+        assertEquals(student1, groupWithStudents.getStudent(0));
+        assertEquals(student2, groupWithStudents.getStudent(1));
+    }
+
+    @Test
+    public void removeStudentByStudent() {
+        Group groupWithStudents = new Group(threeStudents);
+
+        groupWithStudents.RemoveStudent(student2);
+
+        assertEquals(2, groupWithStudents.size());
+        assertEquals(student1, groupWithStudents.getStudent(0));
+        assertEquals(student3, groupWithStudents.getStudent(1));
+    }
+
+    @Test
+    public void removeStudentNotInGroupLeavesGroupUnchanged() {
+        Group groupWithStudents = new Group(students);
+        Student studentNotInGroup = new Student("Not a member", "999999");
+
+        groupWithStudents.RemoveStudent(studentNotInGroup);
+
         assertEquals(2, groupWithStudents.size());
         assertEquals(student1, groupWithStudents.getStudent(0));
         assertEquals(student2, groupWithStudents.getStudent(1));

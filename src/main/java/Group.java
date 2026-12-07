@@ -112,7 +112,7 @@ public class Group {
      * @param index index of a current member, from {@code 0} to {@code size() - 1}
      * @throws IndexOutOfBoundsException if the index does not identify a current member
      */
-    public void removeStudent(int index) {
+    public void removeStudentByIndex(int index) {
         checkStudentIndex(index);
         int studentsToShift = size - index - 1;
         System.arraycopy(students, index + 1, students, index, studentsToShift);
@@ -122,6 +122,14 @@ public class Group {
     private void checkStudentIndex(int index) {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Student index out of bounds: " + index);
+        }
+    }
+
+    public void RemoveStudent(Student student) {
+        for (int i = 0; i < size; i++) {
+            if (students[i].equals(student)) {
+                removeStudentByIndex(i);
+            }
         }
     }
 }
